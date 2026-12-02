@@ -1,0 +1,130 @@
+# =============================================================================
+# i3 — Main Configuration
+# Modular setup: workspaces.conf, rules.conf, autostart.conf, colorschemes.conf
+# Validate with: i3 -C -c ~/.config/i3/config
+# =============================================================================
+
+# --- Font ---
+font pango:Noto Sans Regular 10
+
+# --- Variables (mod = Mod4) ---
+set $mod          Mod4
+set $alt          Mod1
+set $Terminal     /usr/bin/kitty
+set $FileManager  /usr/bin/thunar
+set $ScreenCapture /usr/bin/flameshot
+
+# --- Add script path ---
+set $SCRIPTS_DIR  ~/.config/i3/scripts
+
+# --- Layout & borders ---
+workspace_layout default
+default_border pixel 3
+default_floating_border pixel 3
+
+# --- Gaps ---
+gaps inner 6
+gaps outer 3
+smart_gaps on
+smart_borders on
+
+# --- Modular includes ---
+include ~/.config/i3/workspaces.conf
+include ~/.config/i3/rules.conf
+include ~/.config/i3/autostart.conf
+include ~/.config/i3/colorschemes.conf
+
+# --- Base ---
+floating_modifier $mod
+bindsym $mod+Return   exec --no-startup-id $Terminal -c $HOME/.config/i3/kitty/kitty.conf
+bindsym $mod+e        exec --no-startup-id $FileManager
+bindsym $mod+q        kill
+bindsym $mod+Shift+c  reload
+bindsym $mod+Shift+r  restart
+bindsym $alt+Control+Delete  exec --no-startup-id lxtask
+
+# --- Focus & move windows ---
+bindsym $mod+Left   focus left
+bindsym $mod+Down   focus down
+bindsym $mod+Up     focus up
+bindsym $mod+Right  focus right
+
+bindsym $mod+Shift+Left   move left
+bindsym $mod+Shift+Down   move down
+bindsym $mod+Shift+Up     move up
+bindsym $mod+Shift+Right  move right
+
+# --- Layout & modes ---
+bindsym $mod+b          split h
+bindsym $mod+v          split v
+bindsym $mod+f          fullscreen toggle
+bindsym $mod+space      floating toggle
+bindsym $mod+Shift+space focus mode_toggle
+bindsym $mod+Control+1  layout stacking
+bindsym $mod+Control+2  layout tabbed
+bindsym $mod+Control+3  layout toggle split
+bindsym $mod+a          focus parent
+bindsym $mod+Shift+minus move scratchpad
+bindsym $mod+minus      scratchpad show
+
+# --- Resize mode ---
+bindsym $mod+r mode "resize"
+mode "resize" {
+    bindsym Left  resize shrink width 10 px or 10 ppt
+    bindsym Down  resize grow  height 10 px or 10 ppt
+    bindsym Up    resize shrink height 10 px or 10 ppt
+    bindsym Right resize grow  width 10 px or 10 ppt
+    bindsym Return mode "default"
+    bindsym Escape mode "default"
+}
+
+# --- Apps & launchers ---
+bindsym $mod+d          exec --no-startup-id $HOME/.config/rofi/launchers/type-3/launcher.sh
+bindsym $mod+Shift+e    exec --no-startup-id $HOME/.config/rofi/powermenu/type-2/powermenu.sh
+bindsym $mod+Shift+t    exec --no-startup-id $HOME/.config/i3/scripts/theme-switcher.sh
+
+# --- Multimedia & system ---
+bindsym XF86AudioRaiseVolume    exec --no-startup-id ~/.config/i3/scripts/volume-notify.sh up
+bindsym XF86AudioLowerVolume    exec --no-startup-id ~/.config/i3/scripts/volume-notify.sh down
+bindsym XF86AudioMute           exec --no-startup-id ~/.config/i3/scripts/volume-notify.sh mute
+bindsym XF86MonBrightnessUp     exec --no-startup-id brightnessctl set +5%
+bindsym XF86MonBrightnessDown   exec --no-startup-id brightnessctl set 5%-
+bindsym XF86AudioPlay           exec --no-startup-id playerctl play-pause
+bindsym XF86AudioNext           exec --no-startup-id playerctl next
+bindsym XF86AudioPrev           exec --no-startup-id playerctl previous
+
+# --- Screenshot ---
+bindsym Print  exec --no-startup-id $ScreenCapture gui
+
+# --- Gaps mode (Garuda-style) ---
+set $mode_gaps      Gaps: (o) outer, (i) inner
+set $mode_gaps_outer Outer Gaps: +|-|0 (local), Shift + +|-|0 (global)
+set $mode_gaps_inner Inner Gaps: +|-|0 (local), Shift + +|-|0 (global)
+bindsym $mod+Shift+g mode "$mode_gaps"
+
+mode "$mode_gaps" {
+    bindsym o      mode "$mode_gaps_outer"
+    bindsym i      mode "$mode_gaps_inner"
+    bindsym Return mode "default"
+    bindsym Escape mode "default"
+}
+mode "$mode_gaps_outer" {
+    bindsym plus           gaps outer current plus 5
+    bindsym minus          gaps outer current minus 5
+    bindsym 0              gaps outer current set 0
+    bindsym Shift+plus     gaps outer all plus 5
+    bindsym Shift+minus    gaps outer all minus 5
+    bindsym Shift+0        gaps outer all set 0
+    bindsym Return         mode "default"
+    bindsym Escape         mode "default"
+}
+mode "$mode_gaps_inner" {
+    bindsym plus           gaps inner current plus 5
+    bindsym minus          gaps inner current minus 5
+    bindsym 0              gaps inner current set 0
+    bindsym Shift+plus     gaps inner all plus 5
+    bindsym Shift+minus    gaps inner all minus 5
+    bindsym Shift+0        gaps inner all set 0
+    bindsym Return         mode "default"
+    bindsym Escape         mode "default"
+}
