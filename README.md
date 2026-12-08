@@ -7,6 +7,7 @@ Personal [i3](https://i3wm.org/) window manager configuration ("dotfiles") for A
 | Path | Contents |
 |------|----------|
 | `config` | Main i3 config; modular setup |
+| `bindings.conf` | Keybindings (separated from config for easier maintenance) |
 | `autostart.conf` | Programs started with i3 |
 | `rules.conf` | Window rules (`for_window` / `assign`) |
 | `workspaces.conf` | Workspace definitions and movement keybindings |
@@ -19,6 +20,15 @@ Personal [i3](https://i3wm.org/) window manager configuration ("dotfiles") for A
 
 Main config facts: `$mod` = Mod4 (Super), terminal = kitty, file manager = thunar, screenshots = flameshot, i3 gaps, font `Noto Sans Regular 10`.
 
+### Modular structure
+
+Config is split into modular files for easier maintenance:
+- `bindings.conf` — all keybindings (layout, focus, launchers, gaps mode)
+- `workspaces.conf` — workspace definitions
+- `rules.conf` — window rules
+- `colorschemes.conf` — color variables
+- `autostart.conf` — startup programs
+
 Keybindings (selection):
 
 - `$mod+d` — rofi app launcher
@@ -26,6 +36,7 @@ Keybindings (selection):
 - `$mod+Shift+t` — theme switcher (`scripts/theme-switcher.sh`, changes i3 + kitty + polybar colorscheme at once via rofi dmenu)
 - `$mod+$alt+Left` / `$mod+$alt+Right` — move window to previous/next workspace (`scripts/move-window-ws.sh`)
 - `XF86Audio*` — volume keys with notification (`scripts/volume-notify.sh`)
+- `$mod+Shift+g` — gaps mode (adjust outer/inner gaps with `o`, `i`, `+`, `-`, `0`)
 
 ## Requirements
 
